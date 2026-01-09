@@ -175,112 +175,122 @@ function scrollToId(id, event) {
     }
 }
 
-// --- MASCOT LOGIC ---
+// --- MASCOT LOGIC (UPDATED) ---
 
 function initMascot(mascotConfig) {
     const mascotContainer = document.getElementById('mascot-container');
     const speechBubble = document.querySelector('.speech-bubble');
-    let scrollTimeout;
     let isMoving = false;
+    let currentTargetId = null;
 
     const contextMap = mascotConfig.contextMap;
-    const targetsSelector = 'h3, .intel-card, .deep-dive';
+    // We target '.intel-card' specifically as they are the main content blocks
+    const targetsSelector = '.intel-card';
 
-    window.addEventListener('scroll', handleScroll);
-    setTimeout(findAndJumpToTarget, 1000);
+    // Intersection Observer Options
+    const observerOptions = {
+        root: null, // viewport
+        rootMargin: '-40% 0px -40% 0px', // Trigger when element is in the middle 20% of screen
+        threshold: 0
+    };
 
-    function handleScroll() {
-        if (isMoving) return;
-        mascotContainer.classList.add('mascot-moving');
-        speechBubble.style.opacity = '0';
-        speechBubble.style.transform = 'scale(0)';
-
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-            mascotContainer.classList.remove('mascot-moving');
-            findAndJumpToTarget();
-        }, 400);
-    }
-
-    function findAndJumpToTarget() {
-        const targets = document.querySelectorAll(targetsSelector);
-        const viewportCenter = window.innerHeight / 2;
-        let bestTarget = null;
-        let minDiff = Infinity;
-
-        targets.forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top > 100 && rect.top < window.innerHeight - 100) {
-                const diff = Math.abs(rect.top - viewportCenter);
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    bestTarget = el;
+    const observer = new IntersectionObserver((entries) => {
+        // Find the entry that is intersecting
+        // There might be multiple, we pick the one that is intersecting
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (currentTargetId !== entry.target.id && !isMoving) {
+                    currentTargetId = entry.target.id;
+                    jumpTo(entry.target);
                 }
             }
         });
+    }, observerOptions);
 
-        if (bestTarget) {
-            jumpTo(bestTarget);
-        }
-    }
+    // Start Observing
+    const targets = document.querySelectorAll(targetsSelector);
+    targets.forEach(target => observer.observe(target));
 
     function jumpTo(target) {
         isMoving = true;
+        mascotContainer.classList.add('mascot-moving');
+
+        // Hide Bubble during move
+        speechBubble.style.opacity = '0';
+        speechBubble.style.transform = 'scale(0)';
 
         const rect = target.getBoundingClientRect();
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         const screenWidth = window.innerWidth;
 
+        // Determine side based on space available or random if ample space
+        // For mobile, maybe stick to top-right or alternate?
+        // Let's alternate based on index or random for now to keep it dynamic
         let side = Math.random() > 0.5 ? 'right' : 'left';
         let targetLeft;
 
+        // Position mascot relative to the card's position in the document
+        // We want it to "sit" on the top edge or slightly inside
+
+        // Horizontal Position
         if (side === 'right') {
-            targetLeft = rect.right - 20;
-            if (targetLeft > screenWidth - 100) targetLeft = screenWidth - 110;
+            targetLeft = rect.right - 20; // Slight overlap
+            // Constrain to screen width
+            if (targetLeft > screenWidth - 80) targetLeft = screenWidth - 90;
         } else {
             targetLeft = rect.left - 20;
             if (targetLeft < 10) targetLeft = 10;
         }
 
-        let targetTop = rect.top + scrollTop - 70;
+        // Vertical Position
+        // rect.top is relative to viewport. We need absolute document position.
+        let targetTop = rect.top + scrollTop - 60; // Sit on top of the card
 
+        // Apply Position
         mascotContainer.style.top = `${targetTop}px`;
         mascotContainer.style.left = `${targetLeft}px`;
 
-        // Identify Remark
-        let remark = mascotConfig.defaultMessage || "Hi there!";
-
-        // Check ID match
+        // Determine Text
+        let remark = mascotConfig.defaultMessage || "Hi!";
         const idMatch = contextMap.find(m => m.id && target.id === m.id);
+
         if (idMatch) {
             remark = idMatch.text;
         } else {
-            // Check Keyword match
-            const textContent = target.innerText.toLowerCase();
-            const keyMatch = contextMap.find(m => m.key && textContent.includes(m.key));
-            if (keyMatch) remark = keyMatch.text;
+             // Fallback to keyword matching if ID not found directly
+             const textContent = target.innerText.toLowerCase();
+             const keyMatch = contextMap.find(m => m.key && textContent.includes(m.key));
+             if (keyMatch) remark = keyMatch.text;
         }
 
         speechBubble.innerText = remark;
 
-        // Edge Logic
-        speechBubble.className = 'speech-bubble';
+        // Bubble Orientation
+        speechBubble.className = 'speech-bubble'; // Reset
         if (targetLeft > screenWidth / 2) {
-            speechBubble.classList.add('bubble-left');
-            speechBubble.style.right = "0"; speechBubble.style.left = "auto";
+            speechBubble.classList.add('bubble-left'); // Point to right (mascot is on right) -> actually CSS usually mirrors this.
+            // If mascot is on right, bubble should be to its left.
+            speechBubble.style.right = "100%";
+            speechBubble.style.left = "auto";
+            speechBubble.style.marginRight = "10px";
         } else {
             speechBubble.classList.add('bubble-right');
-            speechBubble.style.left = "0"; speechBubble.style.right = "auto";
+            speechBubble.style.left = "100%";
+            speechBubble.style.right = "auto";
+            speechBubble.style.marginLeft = "10px";
         }
 
-        // Finish Animation
+        // Animation Timing
         setTimeout(() => {
             isMoving = false;
+            mascotContainer.classList.remove('mascot-moving');
             mascotContainer.classList.add('mascot-stopped');
+
+            // Pop the bubble
             setTimeout(() => {
                speechBubble.style.opacity = '1';
                speechBubble.style.transform = 'scale(1) rotate(0deg)';
-            }, 200);
-        }, 1200);
+            }, 100);
+        }, 600); // Shorter move time for snappier feel
     }
 }

@@ -1,0 +1,10 @@
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /css/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /fonts/Nunito-Regular.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /fonts/Fredoka-SemiBold.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /data/content.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /fonts/Assistant-Bold.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /fonts/Assistant-Regular.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2026 11:23:32] "GET /fonts/Fredoka-Regular.ttf HTTP/1.1" 200 -
