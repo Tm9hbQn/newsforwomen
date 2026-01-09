@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>G.I.N.A | Mideast 2026 Full Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Varela+Round&family=Fredoka:wght@400;600&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- KAWAII PALETTE (UNCHANGED) --- */
+        :root {
+            --bg-deep: #fff0f5; 
+            --bg-glass: rgba(255, 255, 255, 0.92);
+            --bg-card: #ffffff;
+            
+            --pop-pink: #ff00cc; 
+            --pop-blue: #00d2d3;
+            --pop-yellow: #feca57;
+            --pop-purple: #a55eea;
+            --pop-red: #ff4757;
+            
+            --text-main: #2f3542;
+            --text-dim: #747d8c;
+            
+            /* Enhanced Shadows & Glows */
+            --glow-pink: 0 0 15px rgba(255, 0, 204, 0.4);
+            --card-shadow: 0 10px 30px rgba(165, 94, 234, 0.15);
+            --border-candy: 3px solid white;
+            
+            --font-display: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            
+            --map-land: #ffeaa7; 
+            --map-water: #81ecec;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            padding-bottom: 150px;
+            /* Animated Background Pattern */
+            background-image: 
+                radial-gradient(#ff9ff3 15%, transparent 16%),
+                radial-gradient(#54a0ff 15%, transparent 16%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ff00cc" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+        }
+
+        /* --- FLOATING BACKGROUND DECOR --- */
+        .floating-shapes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; overflow: hidden;
+        }
+        .shape {
+            position: absolute; opacity: 0.6;
+            animation: floatShape 20s infinite linear;
+        }
+        @keyframes floatShape { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-20vh) rotate(360deg); } }
+
+        /* --- MASCOT & BUBBLE --- */
+        #mascot-container {
+            position: absolute;
+            width: 80px; height: 80px;
+            z-index: 9999;
+            top: 150px; left: 20px;
+            transition: top 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), left 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none; 
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+        }
+
+        .mascot-body {
+            width: 100%; height: 100%;
+            animation: idleBounce 2.5s infinite ease-in-out;
+        }
+
+        .speech-bubble {
+            position: absolute;
+            top: -60px;
+            background: white;
+            border: 3px solid var(--pop-pink);
+            color: var(--pop-pink);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 10000;
+            max-width: 200px;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .bubble-left {
+            right: 0; border-bottom-right-radius: 0; transform-origin: bottom right;
+        }
+        .bubble-right {
+            left: 0; border-bottom-left-radius: 0; transform-origin: bottom left;
+        }
+
+        .mascot-stopped .speech-bubble { opacity: 1; transform: scale(1); }
+
+        @keyframes idleBounce { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+        
+        /* --- HEADER --- */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 4px solid var(--pop-pink);
+            box-shadow: 0 5px 20px rgba(255,0,204,0.1);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hud-top {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 20px;
+        }
+
+        .brand { 
+            font-family: var(--font-display); 
+            font-weight: 800; color: var(--pop-pink); letter-spacing: 1px;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 0px white, 3px 3px 0px rgba(0,0,0,0.1);
+        }
+
+        .nav-scroller {
+            display: flex; gap: 10px; padding: 12px 15px;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        
+        .nav-btn {
+            flex: 0 0 auto;
+            background: white; border: 3px solid #ffcaea;
+            color: var(--text-dim); padding: 8px 16px; font-size: 0.85rem;
+            cursor: pointer; transition: 0.3s; border-radius: 25px;
+            font-family: var(--font-display); font-weight: 700;
+        }
+        .nav-btn.active {
+            border-color: var(--pop-pink); color: white;
+            background: var(--pop-pink); transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 5px 15px rgba(255,0,204,0.3);
+        }
+
+        /* --- CONTENT --- */
+        .container { max-width: 850px; margin: 0 auto; padding: 20px; position: relative; }
+
+        .section-title {
+            font-family: var(--font-display);
+            color: white;
+            background: var(--pop-pink);
+            font-size: 1.8rem; 
+            padding: 20px 30px; 
+            border-radius: 50px;
+            display: inline-block;
+            margin: 80px 0 40px 0;
+            box-shadow: 8px 8px 0px var(--pop-blue);
+            border: 3px solid white;
+            transform: rotate(-1deg);
+        }
+
+        .intel-card {
+            background: var(--bg-glass);
+            border: var(--border-candy);
+            padding: 35px; margin-bottom: 40px;
+            position: relative;
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s;
+        }
+        .intel-card:hover { transform: translateY(-5px); }
+        
+        .intel-id-tag {
+            position: absolute; top: -15px; left: 25px;
+            background: var(--pop-yellow); 
+            border: 3px solid white;
+            color: white; padding: 6px 15px;
+            font-family: var(--font-display); font-size: 0.85rem;
+            border-radius: 15px; font-weight: 900;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transform: rotate(2deg);
+        }
+
+        h2 { font-size: 1.8rem; margin-bottom: 20px; color: var(--pop-purple); font-family: var(--font-display); line-height: 1.2; text-shadow: 1px 1px 0px rgba(0,0,0,0.05); }
+        
+        h3 { 
+            font-size: 1.3rem; color: white;
+            background: var(--pop-blue);
+            margin-top: 40px; margin-bottom: 20px; 
+            font-family: var(--font-display); font-weight: 800;
+            padding: 10px 20px;
+            border-radius: 15px; display: inline-block;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+        
+        p { line-height: 1.9; color: var(--text-main); margin-bottom: 20px; font-weight: 600; font-size: 1.1rem; text-align: justify; }
+        
+        .deep-dive {
+            background: #f0faff;
+            border: 3px dashed var(--pop-blue);
+            padding: 25px; margin-top: 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .data-point {
+            background: white; padding: 15px 20px;
+            border-radius: 20px; border: 2px solid #eee;
+            margin: 12px 0; font-family: var(--font-display); font-size: 1rem;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+        .data-point:hover { transform: scale(1.03); border-color: var(--pop-pink); }
+        .val { color: var(--pop-pink); font-weight: 900; }
+
+        /* --- MAPS --- */
+        .map-frame {
+            width: 100%; border: 5px solid white;
+            background: var(--map-water); position: relative; margin: 40px 0;
+            box-shadow: var(--card-shadow);
+            border-radius: 30px; overflow: hidden;
+        }
+        
+        .coord-text { 
+            font-family: var(--font-display); font-size: 0.8rem; color: white; 
+            display: block; background: var(--pop-purple); padding: 5px 10px; 
+            border-radius: 12px; margin-bottom: 5px; font-weight: bold;
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+        .map-overlay-ui { position: absolute; top: 10px; right: 10px; z-index: 10; text-align: right; }
+
+        svg { width: 100%; height: auto; display: block; }
+        .map-land { fill: var(--map-land); stroke: #fab1a0; stroke-width: 2; }
+        .zone-highlight { fill: var(--pop-red); fill-opacity: 0.3; stroke: var(--pop-red); stroke-width: 3; stroke-dasharray: 6; animation: pulseZone 2s infinite; }
+        .route-path { fill: none; stroke-width: 4; stroke-linecap: round; animation: dashAnim 30s linear infinite; }
+        
+        .city-label { fill: #636e72; font-family: var(--font-display); font-size: 11px; font-weight: 900; pointer-events: none; text-shadow: 0 0 2px white; }
+
+        @keyframes dashAnim { to { stroke-dashoffset: -100; } }
+        @keyframes pulseZone { 0% { fill-opacity: 0.1; } 50% { fill-opacity: 0.4; } 100% { fill-opacity: 0.1; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATED BACKGROUND SHAPES -->
+    <div class="floating-shapes">
+        <div class="shape" style="top:10%; left:10%; font-size:2rem; animation-duration:15s;">🔥</div>
+        <div class="shape" style="top:20%; left:80%; font-size:3rem; animation-duration:25s;">💧</div>
+        <div class="shape" style="top:70%; left:20%; font-size:2rem; animation-duration:18s;">📉</div>
+        <div class="shape" style="top:50%; left:50%; font-size:1.5rem; animation-duration:22s;">🏙️</div>
+        <div class="shape" style="top:90%; left:90%; font-size:2.5rem; animation-duration:20s;">⚡</div>
+    </div>
+
+    <!-- KAWAII MASCOT -->
+    <div id="mascot-container">
+        <div class="speech-bubble" id="mascot-text">Hi there!</div>
+        <svg class="mascot-body" viewBox="0 0 100 100">
+            <!-- Glow -->
+            <circle cx="50" cy="50" r="45" fill="rgba(255,105,180,0.3)" filter="blur(5px)" />
+            <!-- Ears -->
+            <path d="M20,30 L35,50 L15,50 Z" fill="#fff" stroke="#ff00cc" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M80,30 L65,50 L85,50 Z" fill="#fff" stroke="#ff00cc" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Head -->
+            <rect x="25" y="40" width="50" height="45" rx="15" fill="#fff" stroke="#ff00cc" stroke-width="3" />
+            <!-- Face Expressions -->
+            <circle cx="40" cy="55" r="4" fill="#ff00cc" />
+            <circle cx="60" cy="55" r="4" fill="#ff00cc" />
+            <path d="M45,65 Q50,72 55,65" fill="none" stroke="#ff00cc" stroke-width="2" stroke-linecap="round" />
+            <!-- Cheeks -->
+            <ellipse cx="32" cy="62" rx="5" ry="3" fill="#ffb6c1" />
+            <ellipse cx="68" cy="62" rx="5" ry="3" fill="#ffb6c1" />
+            <!-- Bow Tie -->
+            <path d="M45,85 L35,95 L45,90 L55,95 L45,85" fill="#00d2d3" stroke="#00d2d3" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="hud-top">
+            <div class="brand">✨ G.I.N.A 2026</div>
+            <div style="font-size:0.8rem; font-weight:900; color:white; background:var(--pop-red); padding:5px 15px; border-radius:20px; box-shadow: 3px 3px 0 rgba(0,0,0,0.1);">CLASSIFIED 🤫</div>
+        </div>
+        <div class="nav-scroller">
+            <button class="nav-btn active" onclick="scrollToId('sec-intro')">INTRO 🌍</button>
+            <button class="nav-btn" onclick="scrollToId('sec-yemen')">YEMEN 🇾🇪</button>
+            <button class="nav-btn" onclick="scrollToId('sec-africa')">AFRICA 🌊</button>
+            <button class="nav-btn" onclick="scrollToId('sec-syria')">SYRIA 🇸🇾</button>
+            <button class="nav-btn" onclick="scrollToId('sec-tech')">TECH 🔮</button>
+            <button class="nav-btn" onclick="scrollToId('sec-energy')">ENERGY ⚡</button>
+            <button class="nav-btn" onclick="scrollToId('sec-social')">SOCIAL 💧</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- INTRO SECTION -->
+        <div id="sec-intro">
+            <div class="section-title">01 // Anatomy of Disintegration 💔</div>
+            
+            <div class="intel-card" id="card-intro">
+                <div class="intel-id-tag">ANALYSIS 2026 🏰</div>
+                <h2>מבוא: מעבר למודל "מדינת הלאום"</h2>
+                <p>
+                    אם בעבר נהוג היה לנתח את המזרח התיכון דרך הפריזמה של מדינות ריבוניות, ינואר 2026 מחייב אותנו לאמץ משקפיים חדשים. אנו צופים בהפרטה של הריבונות: אזורים נרחבים בתימן, סוריה, סודאן ולוב אינם נשלטים עוד על ידי בירות מרכזיות, אלא על ידי רשתות של מצביאים (Warlords), תאגידים צבאיים פרטיים (כמו "אפריקה קורפס" הרוסי), וקונגלומרטים כלכליים-ביטחוניים (כמו רשת הנמלים של דובאי).
+                </p>
+                <p>
+                    הסקירה להלן מפרקת את המיתוסים של "קואליציות ערביות" וחושפת את המאבק האמיתי: קרב על שליטה במשאבים (נפט, זהב, רוח, שמש) ובנתיבי סחר, כאשר האידיאולוגיה משמשת לעיתים קרובות רק ככסות לפרגמטיזם אכזרי.
+                </p>
+            </div>
+        </div>
+
+        <!-- YEMEN SECTION -->
+        <div id="sec-yemen">
+            <div class="section-title">02 // Yemen: The Betrayal 🗡️</div>
+
+            <div class="intel-card critical" id="card-yemen-1">
+                <div class="intel-id-tag">SAUDI VS UAE ⚔️</div>
+                <h2>1. הזירה התימנית: הגיאופוליטיקה של הבגידה והמשאבים</h2>
+                <p>
+                    ההתלקחות הצבאית בין ערב הסעודית לאיחוד האמירויות בתימן אינה "תאונה". זהו השיא הבלתי נמנע של ניגוד אינטרסים שהוסתר במשך עשור תחת מטרייה של "מאבק בחות'ים".
+                </p>
+
+                <h3 id="txt-yemen-chronicle">1.1 הכרוניקה של השבר (ינואר 2026) 📅</h3>
+                <p>
+                    <strong>מרד הגנרל זוביידי:</strong> עידרוס אל-זוביידי, ראש מועצת המעבר הדרומית (STC) ואיש אמונם של האמירותים, סירב בתחילת ינואר 2026 לעלות על מטוס סעודי לריאד לשיחות חירום. בתגובה, הוא הואשם בבגידה על ידי מועצת ההנהגה הנשיאותית (PLC). הסירוב אינו אקט אישי, אלא הצהרת עצמאות דה-פקטו של הדרום, בחסות אבו דאבי.
+                </p>
+                <p>
+                    <strong>התגובה הקינטית:</strong> סעודיה לא הסתפקה בגינויים. חיל האוויר הסעודי הפציץ מחנות של ה-STC באזור א-דאלי ומכולות בנמל מוקאלה שנחשדו כמכילות נשק אמירתי. זהו רגע היסטורי: סעודיה מפציצה את הפרוקסי של בעלת בריתה הקרובה ביותר.
+                </p>
+                <p>
+                    <strong>הנסיגה המדומה:</strong> איחוד האמירויות הכריזה על "נסיגה מלאה", אך בפועל מדובר בשינוי היערכות. הכוחות האמירתיים נסוגים ממוקדי החיכוך הישירים, אך משאירים מאחור מיליציות חמושות היטב (כמו "הענקים") הנאמנות להם לחלוטין.
+                </p>
+
+                <h3 id="txt-hadramawt-eco">1.2 "כלכלת המלחמה" בחדרמוות ושבווה 🛢️</h3>
+                <p>
+                    <strong>קללת המשאבים:</strong> חדרמוות ושבווה מכילות כ-80% מעתודות הנפט והגז של תימן. עבור סעודיה, שליטה בחדרמוות היא קריטית לפתיחת מסדרון נפט עתידי לים הערבי (עקיפת הורמוז). עבור ה-STC, ללא המחוזות הללו, "מדינת דרום תימן" תהיה ישות חסרת בסיס כלכלי.
+                </p>
+                <p>
+                    <strong>השבטים ככלי משחק:</strong> סעודיה הקימה את "כוחות מגן המולדת" וגייסה את "ברית שבטי חדרמוות" כדי לאזן את ה-STC. זהו ניצול ציני של מבנים חברתיים לטובת אינטרסים אימפריאליים.
+                </p>
+
+                <div class="deep-dive" id="txt-israel-intel">
+                    <strong>1.3 הזווית הישראלית-אמירתית: "ארכיפלג המודיעין" 🇮🇱🇦🇪</strong>
+                    <p>
+                        <strong>סוקוטרה ומאיון:</strong> איחוד האמירויות הקימה בסיסים צבאיים ומערכות רדאר על האיים האסטרטגיים הללו.
+                        <br><strong>הצללים של תל אביב:</strong> מקורות שונים מצביעים על תיאום מודיעיני בין ישראל לאמירויות באזור. המטרה: יצירת "עין אלקטרונית" המנטרת את תנועות הצי האיראני. ה-STC אף אותת על נכונותו להצטרף להסכמי אברהם – תרחיש בלהות עבור החות'ים.
+                    </p>
+                </div>
+
+                <h3 id="txt-houthis">1.4 החות'ים: המרוויחים מהכאוס 😈</h3>
+                <p>
+                    בזמן ש"הקואליציה" נלחמת בעצמה, החות'ים מנצלים את הוואקום.
+                    <br><strong>חזית מאריב:</strong> תנועת כוחות חות'ית מחודשת לכיוון שדות הנפט במאריב ושבווה.
+                    <br><strong>כלכלת המצור:</strong> החות'ים ממשיכים לגבות "מיסי מעבר" ומשתמשים בשליטה הימית כמנוף סחיטה כלכלי. הסגר הימי הוא עסק מכניס.
+                </p>
+            </div>
+        </div>
+
+        <!-- AFRICA SECTION -->
+        <div id="sec-africa">
+            <div class="section-title">03 // The New Wild West 🤠</div>
+
+            <div class="intel-card resource" id="card-africa">
+                <div class="intel-id-tag">RED SEA CHAOS 🌊</div>
+                <h2>2. קרן אפריקה והים האדום: המערב הפרוע החדש</h2>
+                <p>
+                    הים האדום הפך למרחב מופרט שבו גבולות ימיים ויבשתיים נכתבים מחדש על ידי שכירי חרב והסכמים מסחריים.
+                </p>
+
+                <h3 id="txt-sudan-war">2.1 סודאן: מלחמה במיקור חוץ (Outsourced War) 🧈</h3>
+                <p>
+                    <strong>הנשק הסיני של האמירויות:</strong> כוחות ה-RSF משתמשים בנשק סיני מתקדם שסופק במקור לאיחוד האמירויות. סין מוכרת, האמירויות משלמות, והסודאנים משלמים בחייהם.
+                    <br><strong>האינטרס האמירתי:</strong> למה? זהב וחקלאות. חמדתי שולט במכרות הזהב בדרפור, והאמירויות הן המרכז העולמי לסחר בזהב.
+                    <br><strong>רוסיה:</strong> משחק כפול. תומכת ב-RSF דרך לוב (בשביל הזהב) ומנהלת מו"מ עם הצבא הסודאני על בסיס ימי בפורט סודאן.
+                </p>
+
+                <h3 id="txt-somalia">2.2 טורקיה vs האמירויות בסומליה 🚢</h3>
+                <p>
+                    <strong>המודל הטורקי:</strong> טורקיה חתמה על הסכם הגנה ימי עם סומליה. היא מקבלת 30% מהכנסות המשאבים הימיים בתמורה להגנה. הקרנת כוח "ניאו-עות'מאנית".
+                    <br><strong>התגובה האמירתית:</strong> האמירויות (עם אתיופיה) תומכות בבדלנים בסומלילנד ובפונטלנד כדי להחליש את השלטון במוגדישו המזוהה עם טורקיה.
+                </p>
+            </div>
+        </div>
+
+        <!-- SYRIA SECTION -->
+        <div id="sec-syria">
+            <div class="section-title">04 // Syria: Fragmented 🇸🇾</div>
+
+            <div class="intel-card" id="card-syria">
+                <div class="intel-id-tag">POST-ASSAD ERA 🏛️</div>
+                <h2>3. סוריה שאחרי אסד: המדינה המבוזרת</h2>
+                <p>
+                    נפילת משטר אסד בדצמבר 2024 והקמת הממשלה הזמנית בראשות אחמד אל-שערע יצרו מציאות של "ריבונות היברידית".
+                </p>
+
+                <h3 id="txt-russia-syria">3.1 רוסיה: אימפריאליזם של הישרדות 🐻</h3>
+                <p>
+                    ההפתעה הגדולה היא שרוסיה נשארה. הממשלה החדשה, למרות שורשיה המורדים, השאירה את הבסיסים הרוסיים (חמיימים וטרטוס) פעילים.
+                    אל-שערע זקוק לרוסיה כמשקל נגד לטורקיה ולאיראן. רוסיה הקריבה את אסד האיש, כדי להציל את סוריה הנכס.
+                </p>
+
+                <h3 id="txt-captagon-empire">3.2 אימפריית הקפטגון החדשה 💊</h3>
+                <p>
+                    הסמים לא נעלמו, הם עברו דמוקרטיזציה. פעם זה היה מונופול של משפחת אסד. כעת הייצור מפוזר בין ראשי שבטים ומיליציות. הקפטגון הוא מקור המט"ח היחיד לשיקום. הרשתות העמוקות חזקות מהמדינה.
+                </p>
+            </div>
+        </div>
+
+        <!-- SECURITY SECTION -->
+        <div id="sec-tech">
+            <div class="section-title">05 // Cyber & Alliances 🛡️</div>
+
+            <div class="intel-card critical" id="card-security">
+                <div class="intel-id-tag">SHADOW ALLIANCES 🤝</div>
+                <h2>4. ארכיטקטורת הביטחון והסייבר</h2>
+                
+                <h3 id="txt-crystal-ball">4.1 פרויקט "כדור הבדולח" (Crystal Ball) 🔮</h3>
+                <p>
+                    פרויקט ענק שאינו מדובר: פלטפורמת שיתוף מודיעין סייבר בזמן אמת (טכנולוגיות מיקרוסופט וידע ישראלי/אמירתי).
+                    המשתתפים: ארה"ב, ישראל, האמירויות, גרמניה. סעודיה בפנים בשקט.
+                    המשמעות: "כיפת ברזל דיגיטלית" אזורית מול איראן.
+                </p>
+
+                <h3 id="txt-normalization">4.2 נורמליזציה סעודית-ישראלית: הריקוד האיטי 💃</h3>
+                <p>
+                    למרות המלחמה בעזה, התשתית לא פורקה. המודל ב-2026 הוא "נורמליזציה זוחלת" ביטחונית וכלכלית. סעודיה מחכה לערבויות ביטחון אמריקאיות.
+                    ארה"ב לוחצת לקדם את העסקה כדי לנתק את ריאד מההשפעה הסינית הגוברת.
+                </p>
+            </div>
+        </div>
+
+        <!-- ENERGY SECTION -->
+        <div id="sec-energy">
+            <div class="section-title">06 // The Green War ⚡</div>
+
+            <div class="intel-card resource" id="card-energy">
+                <div class="intel-id-tag">HYDROGEN WARS 🔋</div>
+                <h2>5. המלחמה על האנרגיה החדשה: מימן ושמש</h2>
+                
+                <h3 id="txt-neom-masdar">5.1 NEOM vs Masdar 🏗️</h3>
+                <p>
+                    <strong>סעודיה (NEOM):</strong> הגישה המגלומנית. פרויקט המימן הירוק הגדול בעולם (80% בנייה ב-2026). המטרה: להפוך ליצואנית מס' 1.
+                    <br><strong>האמירויות (Masdar):</strong> הגישה האג'ילית. רוכשת פרויקטים בכל העולם. שואפת להיות ה-Hub הפיננסי והלוגיסטי של הסחר במימן.
+                </p>
+
+                <h3 id="txt-imec">5.2 אירופה והמסדרון הכלכלי (IMEC) 🛤️</h3>
+                <p>
+                    המסדרון הפיזי (רכבות) תקוע בגלל המלחמה וירדן. אבל החלק הדיגיטלי והאנרגטי (כבלים וצינורות) מתקדם. אירופה נואשת לאלטרנטיבה לגז הרוסי וממשיכה לדחוף.
+                </p>
+            </div>
+        </div>
+
+        <!-- SOCIAL SECTION -->
+        <div id="sec-social">
+            <div class="section-title">07 // Water & Migration 💧</div>
+
+            <div class="intel-card" id="card-social">
+                <div class="intel-id-tag">HUMAN CRISIS 🥀</div>
+                <h2>6. מים, הגירה וביקורת חברתית</h2>
+                
+                <h3 id="txt-water-crisis">6.1 משבר המים בעיראק ובמצרים 🏜️</h3>
+                <p>
+                    <strong>עיראק:</strong> מחסור חמור במים בגלל סכרים בטורקיה ואיראן. זרז לאי-יציבות והגירה.
+                    <br><strong>מצרים:</strong> הסכר האתיופי והדמוגרפיה יוצרים לחץ. המענה: התפלה יקרה ודיכוי פוליטי.
+                </p>
+
+                <h3 id="txt-migration">6.2 "תעשיית הגבולות" האירופית 🚧</h3>
+                <p>
+                    אירופה הפכה את צפון אפריקה לשומרי סף בתשלום.
+                    מצרים מקבלת 7.4 מיליארד אירו כדי לעצור מהגרים. משטר א-סיסי משתמש בכסף לחיזוק מנגנוני הביטחון. פליטים סודאנים נלכדים בתווך.
+                </p>
+            </div>
+
+            <div class="intel-card finance">
+                <h2>סיכום אינטגרטיבי: המזרח התיכון כמעבדה 🧪</h2>
+                <p>
+                    המזרח התיכון של 2026 הוא מעבדה ל"עולם הרב-קוטבי". הבריתות נזילות (האמירויות עם ישראל וסין בו זמנית), המלחמה מופרטת, והכלכלה קודמת לאידיאולוגיה. השקט היחסי הוא מתעתע ונקנה בכסף. ברגע שהכסף יפסיק לזרום, השברים המבניים יתפרצו.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- ADVANCED MASCOT AI (UPDATED CONTEXT MAP) ---
+        const mascotContainer = document.getElementById('mascot-container');
+        const speechBubble = document.querySelector('.speech-bubble');
+        let scrollTimeout;
+        let isMoving = false;
+
+        // Context Mapping for NEW FULL CONTENT
+        const contextMap = [
+            { id: 'txt-yemen-chronicle', text: "בגידה! 💔" },
+            { id: 'txt-hadramawt-eco', text: "זהב שחור! 🛢️" },
+            { id: 'txt-israel-intel', text: "007? 🕵️‍♀️" },
+            { id: 'txt-houthis', text: "כסף מהים! 🏴‍☠️" },
+            { id: 'txt-sudan-war', text: "נשק סיני? 🐼" },
+            { id: 'txt-somalia', text: "קרב ימי! ⚓" },
+            { id: 'txt-russia-syria', text: "הם עוד שם? 🐻" },
+            { id: 'txt-captagon-empire', text: "שובר שורות? 💊" },
+            { id: 'txt-crystal-ball', text: "האקרים! 💻" },
+            { id: 'txt-normalization', text: "ריקוד איטי... 💃" },
+            { id: 'txt-neom-masdar', text: "מלחמת העתיד! ⚡" },
+            { id: 'txt-imec', text: "רכבת? מתי? 🚂" },
+            { id: 'txt-water-crisis', text: "צמא... 💧" },
+            { id: 'txt-migration', text: "חומות של כסף 💶" },
+            { key: 'נפט', text: "בלינג בלינג! ✨" },
+            { key: 'זהב', text: "אוצר! 🏆" }
+        ];
+
+        // Jump targets
+        const targetsSelector = 'h3, .intel-card, .deep-dive'; 
+        
+        function initMascot() {
+            window.addEventListener('scroll', handleScroll);
+            setTimeout(findAndJumpToTarget, 1000);
+        }
+
+        function handleScroll() {
+            if (isMoving) return;
+            mascotContainer.classList.add('mascot-moving');
+            speechBubble.style.opacity = '0';
+            speechBubble.style.transform = 'scale(0)';
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                mascotContainer.classList.remove('mascot-moving');
+                findAndJumpToTarget();
+            }, 400); 
+        }
+
+        function findAndJumpToTarget() {
+            const targets = document.querySelectorAll(targetsSelector);
+            const viewportCenter = window.innerHeight / 2;
+            let bestTarget = null;
+            let minDiff = Infinity;
+
+            targets.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top > 100 && rect.top < window.innerHeight - 100) {
+                    const diff = Math.abs(rect.top - viewportCenter);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        bestTarget = el;
+                    }
+                }
+            });
+
+            if (bestTarget) {
+                jumpTo(bestTarget);
+            }
+        }
+
+        function jumpTo(target) {
+            isMoving = true;
+            
+            const rect = target.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const screenWidth = window.innerWidth;
+            
+            let side = Math.random() > 0.5 ? 'right' : 'left';
+            let targetLeft;
+
+            if (side === 'right') {
+                targetLeft = rect.right - 20;
+                if (targetLeft > screenWidth - 100) targetLeft = screenWidth - 110; 
+            } else {
+                targetLeft = rect.left - 20;
+                if (targetLeft < 10) targetLeft = 10;
+            }
+
+            let targetTop = rect.top + scrollTop - 70;
+
+            mascotContainer.style.top = `${targetTop}px`;
+            mascotContainer.style.left = `${targetLeft}px`;
+
+            // Identify Remark
+            let remark = "וואו! 😲"; 
+            
+            // Check ID match
+            const idMatch = contextMap.find(m => m.id && target.id === m.id);
+            if (idMatch) {
+                remark = idMatch.text;
+            } else {
+                // Check Keyword match
+                const textContent = target.innerText.toLowerCase();
+                const keyMatch = contextMap.find(m => m.key && textContent.includes(m.key));
+                if (keyMatch) remark = keyMatch.text;
+            }
+            
+            speechBubble.innerText = remark;
+
+            // Edge Logic
+            speechBubble.className = 'speech-bubble'; 
+            if (targetLeft > screenWidth / 2) {
+                speechBubble.classList.add('bubble-left'); 
+                speechBubble.style.right = "0"; speechBubble.style.left = "auto";
+            } else {
+                speechBubble.classList.add('bubble-right');
+                speechBubble.style.left = "0"; speechBubble.style.right = "auto";
+            }
+
+            // Finish Animation
+            setTimeout(() => {
+                isMoving = false;
+                mascotContainer.classList.add('mascot-stopped');
+                setTimeout(() => {
+                   speechBubble.style.opacity = '1';
+                   speechBubble.style.transform = 'scale(1) rotate(0deg)';
+                }, 200);
+            }, 1200);
+        }
+
+        // Navigation
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            const offset = 160;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = el.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        initMascot();
+
+    </script>
+</body>
+</html>
